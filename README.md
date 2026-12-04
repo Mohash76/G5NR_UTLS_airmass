@@ -10,4 +10,6 @@ https://opendap.nccs.nasa.gov/dods/OSSE/G5NR/Ganymed/7km
 
 Planned step 4: full period by season, sensitivity to thresholds and to the lower boundary (150 vs 100 hPa).
 
+Vertical mass flux is `airdens * w` (7 km `inst30mn_3d_AIRDENS_Nv`, `inst30mn_3d_W_Nv`). Lateral flux at ±30° uses 7 km `v` (`inst30mn_3d_V_Nv`) weighted by the part of each model layer's `delp` that lies between 100 and 50 hPa. The 0.5° `cmfmc` (parameterized convective mass flux) is reported for comparison only.
+
 Notebooks read data with raw OpenDAP (`.dods`/`.ascii`) requests instead of opening datasets with netCDF/xarray, which crashed on these very large remote datasets. Results are written to `outputs/` (not tracked).
